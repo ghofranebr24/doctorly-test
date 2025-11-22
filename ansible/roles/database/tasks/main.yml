@@ -1,0 +1,4 @@
+- name: Copy DB env file
+  template:
+    src: db.env
+    dest: /opt/app/db.env

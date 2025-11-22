@@ -1,0 +1,8 @@
+- name: create local or remote stack for .net core application and a database (Postgresql or MySQL)
+
+  hosts: all
+  become: yes
+  roles:
+    - docker
+    - database
+    - app

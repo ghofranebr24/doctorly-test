@@ -1,0 +1,20 @@
+version: "3.9"
+services:
+
+  web:
+    image: "{{ dotnet_image }}"
+    depends_on:
+      - db
+    ports:
+      - "8080:80"
+    environment:
+      ConnectionStrings__Default: "Host=db;Database={{ db_name }};Username={{ db_user }};Password={{ db_password }}"
+
+  db:
+    image: postgres:14
+    env_file: db.env
+    volumes:
+      - db_data:/var/lib/postgresql/data
+
+volumes:
+  db_data:
